@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Convite de colação de grau | Celaine</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Convite de colação de grau de Celaine. Toque para abrir e confirmar presença."><meta property="og:title" content="Convite de colação de grau | Celaine"><meta property="og:description" content="Você recebeu um convite especial. Toque para abrir."><meta property="og:type" content="website"><meta name="theme-color" content="#9b7a9e"><title>Convite de colação de grau | Celaine</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--l:#9b7a9e;--p:#4a2c52;--c:#faf6ec;--s:#7f9161;--g:#d4b25a}
@@ -53,7 +53,7 @@ label{display:block;text-align:left;margin-top:12px}label input{border:1px solid
 <button id="som" hidden aria-label="Ligar ou desligar a música">♫</button>
 </main>
 <section id="painel" class="cartao" hidden><h2 style="margin-top:0">Painel da formanda</h2>
-<label>Nome do convidado<input id="g"></label><label>Data<input id="d" type="date"></label><label>Horário<input id="h_" type="time"></label><label>Nome do local<input id="l"></label><label>Endereço<input id="e"></label><label>Seu WhatsApp com DDD<input id="w" type="tel"></label>
+<label>Nome do convidado<input id="g"></label><label>Data<input id="d" type="date"></label><label>Horário<input id="h_" type="time"></label><label>Nome do local<input id="l"></label><label>Endereço<input id="e"></label><label>Seu WhatsApp com DDD<input id="w" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 90000-0000"></label>
 <button class="b" id="enviar">Enviar convite no WhatsApp</button><button class="b" id="copiar">Copiar link</button><button class="b" id="ver">Ver prévia</button><p id="msg" role="status"></p></section>
 <svg width="0" height="0" style="position:absolute"><symbol id="f" viewBox="-37 -37 74 74"><path d="M0 0Q30 8 34 30Q10 30 0 0" fill="#7f9161"/><g fill="#a98ab5"><ellipse cy="-17" rx="11" ry="17"/><ellipse cy="-17" rx="11" ry="17" transform="rotate(72)"/><ellipse cy="-17" rx="11" ry="17" transform="rotate(144)"/><ellipse cy="-17" rx="11" ry="17" transform="rotate(216)"/><ellipse cy="-17" rx="11" ry="17" transform="rotate(288)"/></g><circle r="7" fill="#f3e9c8"/></symbol></svg>
 <script>
@@ -76,7 +76,7 @@ $('conf').onclick=async()=>{await status();if(!aberto)return;let w=(D.w||'').rep
 location.href='https://wa.me/'+w+'?text='+encodeURIComponent(`Olá, Celaine! Aqui é ${D.g||'seu convidado'}. Confirmo presença na sua colação de grau ${n?'com '+n+' acompanhante(s)':'sem acompanhantes'}.`)};
 }else{$('painel').hidden=false;
 F.slice(1).forEach(i=>{try{$(i).value=localStorage.getItem('cv_'+i)||''}catch(x){}});
-const link=()=>{const falta=F.some(i=>!$(i).value.trim());if(falta){$('msg').textContent='Preencha todos os campos.';return null}const o={};F.forEach(i=>{o[i]=$(i).value.trim();if(i!='g')try{localStorage.setItem('cv_'+i,o[i])}catch(x){}});return location.href.split('#')[0]+'#c='+enc(o)};
+const link=()=>{const falta=F.some(i=>!$(i).value.trim());if(falta){$('msg').textContent='Preencha todos os campos.';return null}let w=$('w').value.replace(/\D/g,'');if(w.length>11&&w.startsWith('55'))w=w.slice(2);if(!/^[1-9]{2}(9\d{8}|\d{8})$/.test(w)){$('msg').textContent='Confira o WhatsApp: informe DDD + número.';return null}const o={};F.forEach(i=>{o[i]=$(i).value.trim();if(i!='g')try{localStorage.setItem('cv_'+i,o[i])}catch(x){}});return location.href.split('#')[0]+'#c='+enc(o)};
 $('enviar').onclick=()=>{const u=link();if(u)window.open('https://wa.me/?text='+encodeURIComponent(`Oi, ${$('g').value.trim()}! Preparei um convite especial para você:\n${u}`),'_blank')};
 $('copiar').onclick=async()=>{const u=link();if(!u)return;try{await navigator.clipboard.writeText(u);$('msg').textContent='Link copiado.'}catch(x){$('msg').textContent=u}};
 $('ver').onclick=()=>{const u=link();if(u){location.hash=u.split('#')[1];location.reload()}}}
